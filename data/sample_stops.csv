@@ -1,0 +1,14 @@
+route_id,stop_order,stop_name,latitude,longitude
+A,1,Campus Gate,16.7900,80.8450
+A,2,Library Junction,16.7960,80.8540
+A,3,Express Hub,16.8040,80.8660
+A,4,City Centre,16.8120,80.8760
+B,1,Campus Gate,16.7900,80.8450
+B,2,Hostel Road,16.7880,80.8560
+B,3,Market Square (transfer),16.7990,80.8620
+B,4,Old Bridge,16.8070,80.8700
+B,5,City Centre,16.8120,80.8760
+C,1,Campus Gate,16.7900,80.8450
+C,2,Science Block,16.7930,80.8500
+C,3,Ring Road,16.8020,80.8600
+C,4,City Centre,16.8120,80.8760

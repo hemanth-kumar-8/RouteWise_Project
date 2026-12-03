@@ -1,0 +1,27 @@
+<!doctype html>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>RouteWise Driver GPS</title>
+<style>body{font:16px system-ui;max-width:520px;margin:2rem auto;padding:0 1rem}input,button{font:inherit;padding:.7rem;margin:.3rem 0;width:100%;box-sizing:border-box}button{background:#155eef;color:white;border:0;border-radius:8px}#status{padding:1rem;background:#eee;border-radius:8px}</style></head>
+<body><h2>RouteWise Driver GPS</h2><p>Use only for a vehicle you are authorized to share. Keep this page open; background tracking may be paused by the phone.</p>
+<label>Vehicle ID</label><input id="vid" placeholder="e.g. AP39AB1234">
+<label>RouteWise API URL</label><input id="api" value="http://localhost:8000">
+<button id="start">Start sharing location</button><button id="stop" disabled>Stop sharing</button><p id="status">Not sharing.</p>
+<script>
+let watch=null;
+const status=document.getElementById('status');
+document.getElementById('start').onclick=()=>{
+ const id=document.getElementById('vid').value.trim(), api=document.getElementById('api').value.trim().replace(/\/$/,'');
+ if(!id){status.textContent='Enter a vehicle ID.';return;}
+ if(!navigator.geolocation){status.textContent='Geolocation is not supported.';return;}
+ watch=navigator.geolocation.watchPosition(async p=>{
+  const c=p.coords;
+  try{
+   const r=await fetch(api+'/api/vehicle-position',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({vehicle_id:id,latitude:c.latitude,longitude:c.longitude,accuracy:c.accuracy,speed:c.speed,heading:c.heading,updated_at:new Date().toISOString()})});
+   status.textContent=r.ok?'Sharing '+c.latitude.toFixed(5)+', '+c.longitude.toFixed(5)+' at '+new Date().toLocaleTimeString():'Server rejected update: '+r.status;
+  }catch(e){status.textContent='Cannot reach RouteWise GPS server: '+e.message;}
+ },e=>status.textContent=e.message,{enableHighAccuracy:true,maximumAge:5000,timeout:20000});
+ document.getElementById('start').disabled=true;document.getElementById('stop').disabled=false;
+};
+document.getElementById('stop').onclick=()=>{if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;
+ document.getElementById('start').disabled=false;document.getElementById('stop').disabled=true;status.textContent='Location sharing stopped.';};
+</script></body></html>

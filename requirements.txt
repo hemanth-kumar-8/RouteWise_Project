@@ -1,0 +1,10 @@
+streamlit>=1.35
+pandas>=2.0
+networkx>=3.0
+pydeck>=0.9
+folium>=0.16
+streamlit-folium>=0.20
+fastapi>=0.110
+uvicorn[standard]>=0.27
+pydantic>=2.6
+pytest>=8.0

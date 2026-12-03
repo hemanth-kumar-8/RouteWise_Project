@@ -1,0 +1,4 @@
+route_id,route_name,origin,destination,travel_time_min,cost,currency,transfers,source_note
+A,Express,Campus Gate,City Centre,25,30,INR,0,Demonstration data only - not a real timetable or fare
+B,Standard,Campus Gate,City Centre,33,15,INR,1,Demonstration data only - not a real timetable or fare
+C,Shuttle,Campus Gate,City Centre,29,20,INR,0,Demonstration data only - not a real timetable or fare
